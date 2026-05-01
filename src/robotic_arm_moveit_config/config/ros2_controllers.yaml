@@ -1,0 +1,25 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Note: 100 Hz is better for Gazebo
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+# ADD THIS NEW SECTION HERE:
+joint_state_broadcaster:
+  ros__parameters:
+    joints:
+      - rotating_base_joint
+      - shoulder_joint
+      - upper_arm_joint
+      - wrist_joint
+      - gripper_base_joint
+      - left_gear_joint
+
+# (Leave your arm_controller and gripper_controller sections below exactly as they are)

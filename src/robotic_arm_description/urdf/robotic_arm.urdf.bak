@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="robotic_arm">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.045429 0.054889 0.095593"
+        rpy="0 0 0" />
+      <mass
+        value="0.094902" />
+      <inertia
+        ixx="0.00012807"
+        ixy="2.9963E-06"
+        ixz="5.5434E-08"
+        iyy="0.00020833"
+        iyz="-3.5541E-08"
+        izz="0.00013694" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.89804 0.89804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="rotating_base">
+    <inertial>
+      <origin
+        xyz="-0.00265513752240202 0.0439070304717675 -0.00163810310449318"
+        rpy="0 0 0" />
+      <mass
+        value="0.164664278645424" />
+      <inertia
+        ixx="0.000192934893661744"
+        ixy="3.94985807904025E-06"
+        ixz="-6.37293637933606E-06"
+        iyy="0.0002637869414641"
+        iyz="5.4877898774636E-06"
+        izz="0.000178091003514917" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/rotating_base.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.850980392156863 0.850980392156863 0.850980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/rotating_base.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rotating_base_joint"
+    type="continuous">
+    <origin
+      xyz="0.045734556059298 -0.0957119472254739 0.0328388566655724"
+      rpy="1.5707963267949 0 -2.24157638782666" />
+    <parent
+      link="base_link" />
+    <child
+      link="rotating_base" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="shoulder_link">
+    <inertial>
+      <origin
+        xyz="-0.00011655304476723 0.059531755589997 0.00818370933866206"
+        rpy="0 0 0" />
+      <mass
+        value="0.0615776966085835" />
+      <inertia
+        ixx="0.000108061606776966"
+        ixy="-5.47589864057348E-07"
+        ixz="-3.16156514047851E-08"
+        iyy="8.77137120935881E-06"
+        iyz="-1.30395112315003E-07"
+        izz="0.000111307819299411" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/shoulder_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.850980392156863 0.850980392156863 0.850980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/shoulder_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="shoulder_joint"
+    type="revolute">
+    <origin
+      xyz="0 0.096174 -0.019023"
+      rpy="-1.5708 0.66404 -1.5708" />
+    <parent
+      link="rotating_base" />
+    <child
+      link="shoulder_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="5"
+      velocity="2" />
+  </joint>
+  <link
+    name="upper_arm_link">
+    <inertial>
+      <origin
+        xyz="0.000148210411284044 -0.0391257744886412 0.012706496158802"
+        rpy="0 0 0" />
+      <mass
+        value="0.0552618944262579" />
+      <inertia
+        ixx="6.16536209264558E-05"
+        ixy="1.31266064735437E-07"
+        ixz="6.87590950899761E-10"
+        iyy="1.08490484940516E-05"
+        iyz="9.4381029500952E-07"
+        izz="6.50558645013087E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/upper_arm_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.850980392156863 0.850980392156863 0.850980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/upper_arm_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="upper_arm_joint"
+    type="continuous">
+    <origin
+      xyz="0 0.12 0"
+      rpy="-3.1416 0 -0.63995" />
+    <parent
+      link="shoulder_link" />
+    <child
+      link="upper_arm_link" />
+    <axis
+      xyz="0 0 1" /></joint>
+  <link
+    name="wrist">
+    <inertial>
+      <origin
+        xyz="0.0050428084941137 0.0348537768187108 -0.00561737382787265"
+        rpy="0 0 0" />
+      <mass
+        value="0.0176672181934851" />
+      <inertia
+        ixx="4.13306304117669E-06"
+        ixy="1.18005497141112E-08"
+        ixz="-4.24865697137399E-09"
+        iyy="2.81673212673579E-06"
+        iyz="5.93910430694068E-07"
+        izz="5.23891190249641E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/wrist.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.898039215686275 0.898039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/wrist.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wrist_joint"
+    type="revolute">
+    <origin
+      xyz="0.0050952 -0.075597 0.01245"
+      rpy="0 -0.15187 -3.1416" />
+    <parent
+      link="upper_arm_link" />
+    <child
+      link="wrist" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="5"
+      velocity="2" />
+  </joint>
+  <link
+    name="gripper_base">
+    <inertial>
+      <origin
+        xyz="-0.0162083972598865 0.0193738974399363 0.0372707133141356"
+        rpy="0 0 0" />
+      <mass
+        value="0.0158298667906235" />
+      <inertia
+        ixx="7.26375372702784E-06"
+        ixy="-3.56350448701567E-07"
+        ixz="-1.4585315029848E-06"
+        iyy="8.19798152165884E-06"
+        iyz="-1.36553593269571E-06"
+        izz="2.62840088242135E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/gripper_base.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0.501960784313725 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/gripper_base.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_base_joint"
+    type="revolute">
+    <origin
+      xyz="0.005 0.025813 0"
+      rpy="-1.4289 -1.5708 0.63879" />
+    <parent
+      link="wrist" />
+    <child
+      link="gripper_base" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="5"
+      velocity="2" />
+  </joint>
+  <link
+    name="left_link">
+    <inertial>
+      <origin
+        xyz="0.075762083238292 0.0330229366273033 0.0396935140342062"
+        rpy="0 0 0" />
+      <mass
+        value="0.00079876241318469" />
+      <inertia
+        ixx="3.6325042236301E-09"
+        ixy="9.56427583264438E-23"
+        ixz="1.79860084441999E-22"
+        iyy="1.04424225659603E-07"
+        iyz="3.30872245021211E-24"
+        izz="1.02921754537799E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/left_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.898039215686275 0.898039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/left_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_link_joint"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 -1.1183 0" />
+    <parent
+      link="gripper_base" />
+    <child
+      link="left_link" />
+    <axis
+      xyz="0.43723 0 -0.89935" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="5"
+      velocity="2" />
+    <mimic
+      joint="left_gear_joint"
+      multiplier="1"
+      offset="0" />
+  </joint>
+  <link
+    name="rigth_link">
+    <inertial>
+      <origin
+        xyz="0.0825052557366555 0.0330229366273035 -0.0255499879386304"
+        rpy="0 0 0" />
+      <mass
+        value="0.000798762413184692" />
+      <inertia
+        ixx="3.63250422363009E-09"
+        ixy="1.06499503866202E-23"
+        ixz="8.51996030929619E-23"
+        iyy="1.04424225659604E-07"
+        iyz="-6.61744490042422E-24"
+        izz="1.029217545378E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/rigth_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.898039215686275 0.898039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/rigth_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rigth_link_joint"
+    type="revolute">
+    <origin
+      xyz="-0.014571 0 0"
+      rpy="-3.1416 -1.1398 3.1416" />
+    <parent
+      link="gripper_base" />
+    <child
+      link="rigth_link" />
+    <axis
+      xyz="0.41776 0 0.90856" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="5"
+      velocity="2" />
+  </joint>
+  <link
+    name="rigth_gear">
+    <inertial>
+      <origin
+        xyz="0.0576240218428112 0.0330229366273039 -0.0111970781179506"
+        rpy="0 0 0" />
+      <mass
+        value="0.00264148398252477" />
+      <inertia
+        ixx="9.00367802355991E-08"
+        ixy="-2.16721320488893E-22"
+        ixz="-9.29043152687185E-09"
+        iyy="4.47225191763972E-07"
+        iyz="-1.91905902112302E-22"
+        izz="3.64232368815106E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/rigth_gear.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/rigth_gear.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rigth_gear_joint"
+    type="revolute">
+    <origin
+      xyz="-0.014571 0 0"
+      rpy="-3.1416 -1.127 3.1416" />
+    <parent
+      link="gripper_base" />
+    <child
+      link="rigth_gear" />
+    <axis
+      xyz="0.42935 0 0.90314" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="5"
+      velocity="2" />
+    <mimic
+      joint="left_gear_joint"
+      multiplier="-1"
+      offset="0" />
+  </joint>
+  <link
+    name="rigth_finger">
+    <inertial>
+      <origin
+        xyz="0.0879816014663583 0.0167729339678956 -0.0612799999474076"
+        rpy="0 0 0" />
+      <mass
+        value="0.00523344727971716" />
+      <inertia
+        ixx="1.75362770876506E-07"
+        ixy="-5.59463150577428E-13"
+        ixz="3.5879638457345E-07"
+        iyy="1.64009009022022E-06"
+        iyz="9.70878338833187E-14"
+        izz="1.52774702629514E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/rigth_finger.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.898039215686275 0.898039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/rigth_finger.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rigth_finger_joint"
+    type="revolute">
+    <origin
+      xyz="0 0.01 0"
+      rpy="0 0.033058 0" />
+    <parent
+      link="rigth_gear" />
+    <child
+      link="rigth_finger" />
+    <axis
+      xyz="0.39927 0 0.91684" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="5"
+      velocity="2" />
+    <mimic
+      joint="left_gear_joint"
+      multiplier="1"
+      offset="0" />
+  </joint>
+  <link
+    name="left_gear">
+    <inertial>
+      <origin
+        xyz="0.0520338556873472 -0.033022936627304 -0.0230540919467272"
+        rpy="0 0 0" />
+      <mass
+        value="0.00256568181371318" />
+      <inertia
+        ixx="8.97164344804081E-08"
+        ixy="-1.38966342908909E-22"
+        ixz="-9.63286886340747E-09"
+        iyy="4.46122880225481E-07"
+        iyz="-5.29395592033938E-23"
+        izz="3.63248263914975E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/left_gear.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/left_gear.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_gear_joint"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="3.1416 -1.1251 0" />
+    <parent
+      link="gripper_base" />
+    <child
+      link="left_gear" />
+    <axis
+      xyz="0.43106 0 0.90232" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="5"
+      velocity="2" /></joint>
+  <link
+    name="left_finger">
+    <inertial>
+      <origin
+        xyz="0.0977551563149154 -0.0267729393591962 -0.0392903152394916"
+        rpy="0 0 0" />
+      <mass
+        value="0.00523344700767097" />
+      <inertia
+        ixx="1.75362790243889E-07"
+        ixy="-4.25071365113047E-13"
+        ixz="3.58796483285618E-07"
+        iyy="1.64009047564128E-06"
+        iyz="7.41349995060652E-14"
+        izz="1.52774739047111E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/left_finger.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.898039215686275 0.898039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robotic_arm_description/meshes/left_finger.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_finger_joint"
+    type="revolute">
+    <origin
+      xyz="-0.015076 0 -0.031558"
+      rpy="0 0.061179 0" />
+    <parent
+      link="left_gear" />
+    <child
+      link="left_finger" />
+    <axis
+      xyz="0.37509 0 0.92699" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="5"
+      velocity="2" />
+    <mimic
+      joint="left_gear_joint"
+      multiplier="1"
+      offset="0" />
+  </joint>
+</robot>
